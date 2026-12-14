@@ -7,5 +7,28 @@
         <p>Bonjour {{ name }} !</p>
     {% endif %}
 
+    <table>
+        <thead>
+        <tr>
+            <th>Jalon</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for jalon in jalons %}
+            <tr>
+                <th>{{ jalon.nom }}</th>
+                <td>{{ jalon.date|date('d m Y') }}</td>
+                <td>{{ jalon.typeJalon.nom }}</td>
+                <td>{{ jalon.statut.value }}</td>
+                <td></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
     {{ dump(_context) }}
 {% endblock body %}

@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Enum\JalonStatutEnum;
 use App\Entity\Jalon;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,28 +17,22 @@ class JalonRepository extends ServiceEntityRepository
         parent::__construct($registry, Jalon::class);
     }
 
-//    /**
-//     * @return Jalon[] Returns an array of Jalon objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('j')
-//            ->andWhere('j.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('j.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findForIndex(bool $excludeTermine): array
+    {
+        $queryBuilder = $this
+            ->createQueryBuilder('j')
+            ->innerJoin(join: 'j.typeJalon', alias: 'tj')
+            ->addSelect('tj');
 
-//    public function findOneBySomeField($value): ?Jalon
-//    {
-//        return $this->createQueryBuilder('j')
-//            ->andWhere('j.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($excludeTermine) {
+            $queryBuilder
+                ->andWhere('j.statut <> :termine')
+                ->setParameter(key: 'termine', value: JalonStatutEnum::TERMINE->value);
+        }
+
+        return $queryBuilder
+            ->orderBy('j.date')
+            ->getQuery()
+            ->getResult();
+    }
 }
