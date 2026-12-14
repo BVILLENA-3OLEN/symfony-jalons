@@ -26,10 +26,10 @@ class Jalon
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
     private ?\DateTime $date_fin = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTime $heure_debut = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTime $heure_fin = null;
 
     #[ORM\Column(type: Types::TEXT)]
@@ -99,7 +99,7 @@ class Jalon
         return $this->heure_debut;
     }
 
-    public function setHeureDebut(\DateTime $heure_debut): static
+    public function setHeureDebut(?\DateTime $heure_debut): static
     {
         $this->heure_debut = $heure_debut;
 
@@ -111,7 +111,7 @@ class Jalon
         return $this->heure_fin;
     }
 
-    public function setHeureFin(\DateTime $heure_fin): static
+    public function setHeureFin(?\DateTime $heure_fin): static
     {
         $this->heure_fin = $heure_fin;
 
